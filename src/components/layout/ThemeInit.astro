@@ -1,0 +1,41 @@
+---
+---
+
+<script is:inline>
+  (() => {
+    if (document.documentElement.dataset.workshopThemeReady === 'true') return;
+    const storageKey = 'workshop-site-theme';
+    let theme = 'phosphor';
+    try {
+      if (localStorage.getItem(storageKey) === 'retro') theme = 'retro';
+    } catch {
+      // The switch still works for this visit if storage is unavailable.
+    }
+
+    function applyTheme() {
+      document.documentElement.dataset.workshopThemeReady = 'true';
+      document.documentElement.dataset.theme = theme;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      meta?.setAttribute('content', theme === 'retro' ? '#0a0e27' : '#060b12');
+      for (const button of document.querySelectorAll('button[data-theme-choice]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
+        button.closest('.theme-switch')?.removeAttribute('hidden');
+      }
+    }
+
+    applyTheme();
+    document.addEventListener('DOMContentLoaded', applyTheme, { once: true });
+    document.addEventListener('astro:after-swap', applyTheme);
+    document.addEventListener('click', (event) => {
+      const next = event.target?.closest?.('button[data-theme-choice]')?.dataset.themeChoice;
+      if (next !== 'phosphor' && next !== 'retro') return;
+      theme = next;
+      applyTheme();
+      try {
+        localStorage.setItem(storageKey, theme);
+      } catch {
+        // Keep the in-memory choice even if it cannot be saved.
+      }
+    });
+  })();
+</script>

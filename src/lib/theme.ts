@@ -45,6 +45,13 @@ export const accentColorValues = Object.fromEntries(
 
 export const accentClasses = accentTokens;
 
+export const accentCssValues = {
+  magenta: 'var(--c-neon-magenta)',
+  cyan: 'var(--c-neon-cyan)',
+  amber: 'var(--c-crt-amber)',
+  green: 'var(--c-gb-green)',
+} satisfies Record<AccentColor, string>;
+
 export const accentGlowClasses = {
   magenta: accentTokens.magenta.shadow,
   cyan: accentTokens.cyan.shadow,

@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../../components/layout/Layout.astro';
-import { accentColorValues } from '../../lib/theme';
+import { accentCssValues } from '../../lib/theme';
 import { getPlaybookEntries } from '../../lib/playbook';
 import { categories } from '../../lib/playbook-categories';
 import '../../styles/playbook.css';
@@ -21,7 +21,7 @@ const all = await getPlaybookEntries();
 const idx = all.findIndex((e) => e.slug === item.slug);
 const prev = idx > 0 ? all[idx - 1] : null;
 const next = idx < all.length - 1 ? all[idx + 1] : null;
-const accent = accentColorValues[entry.data.color];
+const accent = accentCssValues[entry.data.color];
 const category = categories.find((cat) => cat.id === entry.data.category)!;
 const hasNutshell = /^##\s+(一言で|In a nutshell)\s*$/im.test(entry.body ?? '');
 const tocGroups = categories.map((cat) => ({
@@ -105,11 +105,11 @@ for (const link of entry.data.links) {
     <nav class="present-toc" aria-label="プレゼン目次" data-current-id={item.slug} transition:persist="present-toc-ja">
       {tocGroups.filter((group) => group.items.length > 0).map((group) => (
         <>
-          <div class="toc-section" style={`color:${accentColorValues[group.color]};border-color:${accentColorValues[group.color]}`}>
+          <div class="toc-section" style={`color:${accentCssValues[group.color]};border-color:${accentCssValues[group.color]}`}>
             {group.icon} {group.labelJa}
           </div>
           {group.items.map((e) => (
-            <a href={`/playbook/${e.slug}/?present=1`} class="toc-item" data-id={e.slug} style={`--cat-color:${accentColorValues[group.color]}`}>
+            <a href={`/playbook/${e.slug}/?present=1`} class="toc-item" data-id={e.slug} style={`--cat-color:${accentCssValues[group.color]}`}>
               <span class="toc-num">{String(e.entry.data.order).padStart(2, '0')}</span>
               <span class="toc-text">
                 {/\.(svg|png|jpg|jpeg|webp|gif)$/i.test(e.entry.data.icon)
