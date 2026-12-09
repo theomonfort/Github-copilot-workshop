@@ -1,13 +1,39 @@
 :root {
-  --c-midnight: #0a0e27;
-  --c-deep-purple: #1a0b2e;
-  --c-neon-magenta: #ff2e88;
-  --c-neon-cyan: #00f0ff;
-  --c-crt-amber: #ffb000;
-  --c-gb-green: #9bbc0f;
-  --c-phosphor: #e8f4ff;
-  --c-shadow-ink: #05060f;
+  color-scheme: dark;
+  --rgb-midnight: 6 11 18;
+  --rgb-deep-purple: 11 20 32;
+  --rgb-neon-magenta: 147 168 255;
+  --rgb-neon-cyan: 94 234 212;
+  --rgb-crt-amber: 252 211 77;
+  --rgb-gb-green: 134 239 172;
+  --rgb-phosphor: 236 247 251;
+  --rgb-shadow-ink: 4 8 14;
+  --c-midnight: rgb(var(--rgb-midnight));
+  --c-deep-purple: rgb(var(--rgb-deep-purple));
+  --c-neon-magenta: rgb(var(--rgb-neon-magenta));
+  --c-neon-cyan: rgb(var(--rgb-neon-cyan));
+  --c-crt-amber: rgb(var(--rgb-crt-amber));
+  --c-gb-green: rgb(var(--rgb-gb-green));
+  --c-phosphor: rgb(var(--rgb-phosphor));
+  --c-shadow-ink: rgb(var(--rgb-shadow-ink));
+  --font-display: 'Orbitron', 'IBM Plex Sans JP', sans-serif;
+  --font-prose: 'IBM Plex Sans JP', sans-serif;
+  --font-mono-hud: 'IBM Plex Mono', monospace;
 
   --grid: 8px;
   --pixel: 2px;
+}
+
+html[data-theme='retro'] {
+  --rgb-midnight: 10 14 39;
+  --rgb-deep-purple: 26 11 46;
+  --rgb-neon-magenta: 255 46 136;
+  --rgb-neon-cyan: 0 240 255;
+  --rgb-crt-amber: 255 176 0;
+  --rgb-gb-green: 155 188 15;
+  --rgb-phosphor: 232 244 255;
+  --rgb-shadow-ink: 5 6 15;
+  --font-display: 'Press Start 2P', monospace;
+  --font-prose: 'DotGothic16', monospace;
+  --font-mono-hud: 'VT323', monospace;
 }

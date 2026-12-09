@@ -48,14 +48,14 @@ const { slug, category } = Astro.props;
     z-index: 310;
     max-width: min(36rem, 55vw);
     padding: .5rem .75rem;
-    border: 1px solid #00f0ff;
-    background: #0a0e27;
-    color: #00f0ff;
-    font: 1rem 'DotGothic16', monospace;
+    border: 1px solid var(--c-neon-cyan);
+    background: var(--c-midnight);
+    color: var(--c-neon-cyan);
+    font: 1rem var(--font-prose);
     text-align: left;
   }
   body.present-mode .present-zk-btn { display: flex; align-items: center; gap: .5rem; }
-  .zk-trigger-topic { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #e8f4ff; }
+  .zk-trigger-topic { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--c-phosphor); }
   .zk-modal-overlay {
     width: 100vw;
     height: 100dvh;
@@ -63,50 +63,50 @@ const { slug, category } = Astro.props;
     max-height: none;
     margin: 0;
     padding: 0;
-    border: 2px solid #00f0ff;
-    background: #05060f;
-    color: #e8f4ff;
-    font-family: 'DotGothic16', monospace;
+    border: 2px solid var(--c-neon-cyan);
+    background: var(--c-shadow-ink);
+    color: var(--c-phosphor);
+    font-family: var(--font-prose);
   }
   .zk-modal-overlay[open] { display: flex; flex-direction: column; }
   .zk-modal-overlay:not([open]) { display: none; }
-  .zk-modal-overlay::backdrop { background: #05060f; }
+  .zk-modal-overlay::backdrop { background: var(--c-shadow-ink); }
   .zk-modal-topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     padding: .65rem 1rem;
-    border-bottom: 1px dashed #00f0ff;
-    background: #0a0e27;
+    border-bottom: 1px dashed var(--c-neon-cyan);
+    background: var(--c-midnight);
   }
   .zk-modal-topbar p { margin: 0; min-width: 0; }
   body.present-mode .playbook-detail .zk-modal-topbar { margin: 0; }
-  .zk-modal-topbar strong { color: #00f0ff; }
+  .zk-modal-topbar strong { color: var(--c-neon-cyan); }
   .zk-modal-topbar [data-zk-current] { margin-left: .75rem; }
   .zk-modal-topbar button {
     flex-shrink: 0;
     padding: .35rem .65rem;
-    border: 1px solid #ffb000;
-    background: #05060f;
-    color: #ffb000;
+    border: 1px solid var(--c-crt-amber);
+    background: var(--c-shadow-ink);
+    color: var(--c-crt-amber);
     font: inherit;
   }
   .zk-modal-body { position: relative; flex: 1; min-height: 0; }
   .zk-modal-stage { width: 100%; height: 100%; }
-  .zk-modal-overlay .zk-root { --zk-font-prose: 'DotGothic16', monospace; }
+  .zk-modal-overlay .zk-root { --zk-font-prose: var(--font-prose); }
   .zk-modal-loading {
     position: absolute;
     inset: 1rem;
     z-index: 40;
     margin: 0;
     padding: 1rem;
-    background: #0a0e27;
-    border: 1px dashed #00f0ff;
+    background: var(--c-midnight);
+    border: 1px dashed var(--c-neon-cyan);
   }
   body.akq-zk-open { overflow: hidden; }
   .present-zk-btn:focus-visible,
-  .zk-modal-overlay button:focus-visible { outline: 2px solid #ffb000; outline-offset: 3px; }
+  .zk-modal-overlay button:focus-visible { outline: 2px solid var(--c-crt-amber); outline-offset: 3px; }
   @media (max-width: 767px) {
     .zk-modal-topbar { font-size: .8rem; }
     .zk-modal-topbar [data-zk-current] { display: block; margin-left: 0; }

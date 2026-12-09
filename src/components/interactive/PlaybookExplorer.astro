@@ -402,25 +402,25 @@ const systems: GalaxyCategory[] = categories.map((category) => ({
   playbook-explorer {
     display: block;
     max-width: 100%;
-    color: #e8f4ff;
-    font-family: 'DotGothic16', monospace;
-    --sector-color: #00f0ff;
+    color: var(--c-phosphor);
+    font-family: var(--font-prose);
+    --sector-color: var(--c-neon-cyan);
   }
   playbook-explorer [hidden], .playbook-cosmos [hidden] { display: none !important; }
   playbook-explorer button, playbook-explorer select { font: inherit; }
   playbook-explorer button { cursor: pointer; }
-  playbook-explorer :is(button, select, a):focus-visible { outline: 2px solid #ffb000; outline-offset: 4px; }
+  playbook-explorer :is(button, select, a):focus-visible { outline: 2px solid var(--c-crt-amber); outline-offset: 4px; }
   .explorer-heading { display: flex; align-items: center; }
-  .explorer-eyebrow { color: #00f0ff; font-family: 'VT323', monospace; font-size: 1rem; letter-spacing: .12em; margin: 0 0 .5rem; }
-  .explorer-switch { display: flex; flex-shrink: 0; border: 1px solid #00f0ff40; background: #05060f80; }
+  .explorer-eyebrow { color: var(--c-neon-cyan); font-family: var(--font-mono-hud); font-size: 1rem; letter-spacing: .12em; margin: 0 0 .5rem; }
+  .explorer-switch { display: flex; flex-shrink: 0; border: 1px solid rgb(var(--rgb-neon-cyan) / 0.251); background: rgb(var(--rgb-shadow-ink) / 0.502); }
   .explorer-switch button { padding: .25rem .55rem; color: #b6c7db; font-size: .75rem; border-bottom: 2px solid transparent; }
-  .explorer-switch button[aria-pressed="true"] { background: #00f0ff15; color: #00f0ff; border-bottom-color: #00f0ff; }
+  .explorer-switch button[aria-pressed="true"] { background: rgb(var(--rgb-neon-cyan) / 0.0824); color: var(--c-neon-cyan); border-bottom-color: var(--c-neon-cyan); }
   .explorer-filters { display: flex; gap: 1rem; margin-top: 1.5rem; }
   .explorer-filters label { display: grid; gap: .4rem; min-width: 0; flex: 1; }
   .explorer-filters label > span { font-size: .8rem; color: #b6c7db; }
-  .explorer-filters select { background: #0a0e27; color: #e8f4ff; padding: .7rem .9rem; border: 1px solid #00f0ff55; border-radius: 0; width: 100%; }
+  .explorer-filters select { background: var(--c-midnight); color: var(--c-phosphor); padding: .7rem .9rem; border: 1px solid rgb(var(--rgb-neon-cyan) / 0.3333); border-radius: 0; width: 100%; }
   .explorer-status { font-size: .8rem; color: #b6c7db; margin: .7rem 0; }
-  .explorer-error, .explorer-empty { padding: 1rem; border: 1px dashed #ffb000; color: #ffb000; margin: 1rem 0; }
+  .explorer-error, .explorer-empty { padding: 1rem; border: 1px dashed var(--c-crt-amber); color: var(--c-crt-amber); margin: 1rem 0; }
   html:has(playbook-explorer[data-view="3d"]),
   body:has(playbook-explorer[data-view="3d"]) { overflow: hidden; }
   playbook-explorer[data-view="3d"] {
@@ -435,9 +435,9 @@ const systems: GalaxyCategory[] = categories.map((category) => ({
     padding: 0;
     border: 0;
     overflow: hidden;
-    background: #05060f;
+    background: var(--c-shadow-ink);
   }
-  playbook-explorer[data-view="3d"]::backdrop { background: #05060f; }
+  playbook-explorer[data-view="3d"]::backdrop { background: var(--c-shadow-ink); }
   [data-view="3d"] .explorer-controls {
     position: absolute;
     z-index: 5;
@@ -450,8 +450,8 @@ const systems: GalaxyCategory[] = categories.map((category) => ({
     align-items: end;
     gap: .5rem 1rem;
     padding: .65rem;
-    border: 1px solid #00f0ff55;
-    background: #05060fe6;
+    border: 1px solid rgb(var(--rgb-neon-cyan) / 0.3333);
+    background: rgb(var(--rgb-shadow-ink) / 0.902);
   }
   [data-view="3d"] .explorer-switch button { padding: .7rem .8rem; }
   [data-view="3d"] .explorer-filters { margin: 0; }
@@ -469,56 +469,56 @@ const systems: GalaxyCategory[] = categories.map((category) => ({
     bottom: 6rem;
     width: min(320px, calc(100% - 2rem));
     max-height: none;
-    border: 1px solid #00f0ff65;
-    background: #0a0e27ed;
+    border: 1px solid rgb(var(--rgb-neon-cyan) / 0.3961);
+    background: rgb(var(--rgb-midnight) / 0.9294);
     overscroll-behavior: contain;
   }
   [data-view="3d"] .galaxy-camera { bottom: max(3.5rem, env(safe-area-inset-bottom)); }
-  .galaxy { --map-height: clamp(560px, 72vh, 820px); display: grid; grid-template-columns: minmax(0, 1fr) 285px; border: 1px solid #00f0ff65; background: #05060f; }
-  .galaxy-map { position: relative; min-width: 0; background: radial-gradient(ellipse at 40% 35%, #1a0b2e 0, #0a0e27 40%, #05060f 80%); }
-  .galaxy-map-heading { position: absolute; top: 1rem; left: 1rem; right: 1rem; z-index: 2; display: flex; justify-content: space-between; gap: .5rem; font-family: 'VT323', monospace; font-size: .9rem; letter-spacing: .08em; color: #00f0ff; pointer-events: none; }
-  .galaxy-map-heading button { pointer-events: auto; background: #05060fe6; padding: .2rem .5rem; border: 1px solid #00f0ff55; }
+  .galaxy { --map-height: clamp(560px, 72vh, 820px); display: grid; grid-template-columns: minmax(0, 1fr) 285px; border: 1px solid rgb(var(--rgb-neon-cyan) / 0.3961); background: var(--c-shadow-ink); }
+  .galaxy-map { position: relative; min-width: 0; background: radial-gradient(ellipse at 40% 35%, var(--c-deep-purple) 0, var(--c-midnight) 40%, var(--c-shadow-ink) 80%); }
+  .galaxy-map-heading { position: absolute; top: 1rem; left: 1rem; right: 1rem; z-index: 2; display: flex; justify-content: space-between; gap: .5rem; font-family: var(--font-mono-hud); font-size: .9rem; letter-spacing: .08em; color: var(--c-neon-cyan); pointer-events: none; }
+  .galaxy-map-heading button { pointer-events: auto; background: rgb(var(--rgb-shadow-ink) / 0.902); padding: .2rem .5rem; border: 1px solid rgb(var(--rgb-neon-cyan) / 0.3333); }
   .galaxy-map-actions { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: end; }
-  .galaxy-map-actions button[aria-pressed="true"] { background: #00f0ff20; }
-  .galaxy-signal { display: inline-block; width: 6px; height: 6px; background: #9bbc0f; box-shadow: 0 0 8px #9bbc0f; margin-right: .4rem; }
+  .galaxy-map-actions button[aria-pressed="true"] { background: rgb(var(--rgb-neon-cyan) / 0.1255); }
+  .galaxy-signal { display: inline-block; width: 6px; height: 6px; background: var(--c-gb-green); box-shadow: 0 0 8px var(--c-gb-green); margin-right: .4rem; }
   .galaxy-stage { position: relative; height: var(--map-height); overflow: hidden; }
   .galaxy-stage canvas { display: block; position: absolute; inset: 0; cursor: grab; }
   .galaxy-stage canvas:active { cursor: grabbing; }
   .galaxy-labels { position: absolute; inset: 0; pointer-events: none; }
   .galaxy-labels button { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
-  .galaxy-planet-label { color: var(--sector-color); border: 1px solid color-mix(in srgb, var(--sector-color) 50%, transparent); background: #05060fd9; padding: .35rem .5rem; text-align: center; min-width: 90px; max-width: 150px; line-height: 1.2; }
+  .galaxy-planet-label { color: var(--sector-color); border: 1px solid color-mix(in srgb, var(--sector-color) 50%, transparent); background: rgb(var(--rgb-shadow-ink) / 0.851); padding: .35rem .5rem; text-align: center; min-width: 90px; max-width: 150px; line-height: 1.2; }
   .galaxy-planet-label strong { display: block; font-size: .85rem; font-weight: normal; }
-  .galaxy-planet-label > span { display: block; font: .75rem 'VT323', monospace; letter-spacing: .13em; color: #b6c7db; margin-top: .25rem; }
-  .galaxy-planet-label:hover { background: #0a0e27; box-shadow: 0 0 16px color-mix(in srgb, var(--sector-color) 30%, transparent); }
-  .galaxy-satellite { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--sector-color); color: var(--sector-color); background: #05060fc9; font-family: 'VT323', monospace !important; font-size: 1rem !important; }
-  .galaxy-satellite[aria-pressed="true"], .galaxy-satellite:hover { color: #05060f; background: var(--sector-color); z-index: 3; }
-  .galaxy-satellite-title { display: none; position: absolute; top: calc(100% + 7px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 190px; padding: .4rem .6rem; border: 1px solid var(--sector-color); background: #05060f; color: #e8f4ff; font: .8rem 'DotGothic16', monospace; }
+  .galaxy-planet-label > span { display: block; font: .75rem var(--font-mono-hud); letter-spacing: .13em; color: #b6c7db; margin-top: .25rem; }
+  .galaxy-planet-label:hover { background: var(--c-midnight); box-shadow: 0 0 16px color-mix(in srgb, var(--sector-color) 30%, transparent); }
+  .galaxy-satellite { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--sector-color); color: var(--sector-color); background: rgb(var(--rgb-shadow-ink) / 0.7882); font-family: var(--font-mono-hud) !important; font-size: 1rem !important; }
+  .galaxy-satellite[aria-pressed="true"], .galaxy-satellite:hover { color: var(--c-shadow-ink); background: var(--sector-color); z-index: 3; }
+  .galaxy-satellite-title { display: none; position: absolute; top: calc(100% + 7px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 190px; padding: .4rem .6rem; border: 1px solid var(--sector-color); background: var(--c-shadow-ink); color: var(--c-phosphor); font: .8rem var(--font-prose); }
   .galaxy-satellite:hover .galaxy-satellite-title, .galaxy-satellite:focus-visible .galaxy-satellite-title { display: block; }
-  .galaxy-loading { position: absolute; top: 45%; left: 0; right: 0; text-align: center; color: #00f0ff; }
-  .galaxy-camera { position: absolute; z-index: 2; left: 1rem; bottom: 3.5rem; display: flex; background: #05060fe6; border: 1px solid #00f0ff55; }
-  .galaxy-camera button { width: 36px; height: 38px; color: #00f0ff; font-size: 1.25rem; }
-  .galaxy-camera button:hover { background: #00f0ff20; }
-  .galaxy-camera > span { border-left: 1px solid #00f0ff55; }
+  .galaxy-loading { position: absolute; top: 45%; left: 0; right: 0; text-align: center; color: var(--c-neon-cyan); }
+  .galaxy-camera { position: absolute; z-index: 2; left: 1rem; bottom: 3.5rem; display: flex; background: rgb(var(--rgb-shadow-ink) / 0.902); border: 1px solid rgb(var(--rgb-neon-cyan) / 0.3333); }
+  .galaxy-camera button { width: 36px; height: 38px; color: var(--c-neon-cyan); font-size: 1.25rem; }
+  .galaxy-camera button:hover { background: rgb(var(--rgb-neon-cyan) / 0.1255); }
+  .galaxy-camera > span { border-left: 1px solid rgb(var(--rgb-neon-cyan) / 0.3333); }
   .galaxy-hint { position: absolute; bottom: 1rem; left: 1rem; right: 1rem; font-size: .7rem; line-height: 1.5; color: #b6c7db; margin: 0; pointer-events: none; }
-  .galaxy-panel { border-left: 1px solid #00f0ff40; padding: 1.25rem; background: #0a0e2799; max-height: var(--map-height); overflow-y: auto; scrollbar-color: #00f0ff55 #05060f; scrollbar-width: thin; }
+  .galaxy-panel { border-left: 1px solid rgb(var(--rgb-neon-cyan) / 0.251); padding: 1.25rem; background: rgb(var(--rgb-midnight) / 0.6); max-height: var(--map-height); overflow-y: auto; scrollbar-color: rgb(var(--rgb-neon-cyan) / 0.3333) var(--c-shadow-ink); scrollbar-width: thin; }
   .galaxy-panel h3 { font-size: 1.25rem; color: var(--sector-color); margin: 0 0 .8rem; }
   .galaxy-panel p:not(.explorer-eyebrow) { font-size: .8rem; line-height: 1.8; color: #b6c7db; margin: 0 0 1rem; }
   .galaxy-destinations { display: grid; gap: .4rem; margin-top: 1rem; }
-  .galaxy-destinations button { position: relative; text-align: left; border-left: 2px solid var(--sector-color); background: #05060f80; padding: .45rem 2.25rem .45rem .65rem; }
+  .galaxy-destinations button { position: relative; text-align: left; border-left: 2px solid var(--sector-color); background: rgb(var(--rgb-shadow-ink) / 0.502); padding: .45rem 2.25rem .45rem .65rem; }
   .galaxy-destinations button:hover { background: #ffffff0a; }
   .galaxy-destinations button > span:first-child { display: block; color: var(--sector-color); font-size: .9rem; }
   .galaxy-destinations small { display: block; font-size: .65rem; color: #b6c7db; margin-top: .15rem; }
-  .galaxy-count { position: absolute; top: .65rem; right: .6rem; font: 1.2rem 'VT323', monospace; color: var(--sector-color); }
+  .galaxy-count { position: absolute; top: .65rem; right: .6rem; font: 1.2rem var(--font-mono-hud); color: var(--sector-color); }
   .galaxy-detail { border-block: 1px dashed var(--sector-color); padding: 1rem 0; margin-bottom: 1.2rem; }
   .galaxy-back-orbit { color: var(--sector-color); font-size: .8rem !important; margin-bottom: .8rem; }
-  .galaxy-detail h4 { display: flex; align-items: center; gap: .5rem; font-size: 1rem; color: #e8f4ff; margin-bottom: .6rem; }
+  .galaxy-detail h4 { display: flex; align-items: center; gap: .5rem; font-size: 1rem; color: var(--c-phosphor); margin-bottom: .6rem; }
   .galaxy-detail h4 img { object-fit: contain; }
   .galaxy-detail a { display: flex; justify-content: space-between; color: var(--sector-color); border: 1px solid var(--sector-color); padding: .6rem .7rem; font-size: .85rem; }
   .galaxy-missions-title { color: #b6c7db; font-size: .75rem; margin-bottom: .6rem; }
   .galaxy-missions { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
   .galaxy-missions button { display: flex; gap: .65rem; align-items: baseline; width: 100%; text-align: left; padding: .5rem; font-size: .8rem; border: 1px solid transparent; }
-  .galaxy-missions button > span { color: var(--sector-color); font: 1rem 'VT323', monospace; }
-  .galaxy-missions button:hover, .galaxy-missions button[aria-pressed="true"] { border-color: var(--sector-color); background: #05060f; }
+  .galaxy-missions button > span { color: var(--sector-color); font: 1rem var(--font-mono-hud); }
+  .galaxy-missions button:hover, .galaxy-missions button[aria-pressed="true"] { border-color: var(--sector-color); background: var(--c-shadow-ink); }
   @media (min-width: 900px) {
     [data-view="3d"] .galaxy-map-actions {
       position: fixed;
@@ -532,7 +532,7 @@ const systems: GalaxyCategory[] = categories.map((category) => ({
     .explorer-filters { flex-direction: column; gap: .75rem; }
     .galaxy { grid-template-columns: 1fr; }
     .galaxy-stage { height: 480px; }
-    .galaxy-panel { border-left: 0; border-top: 1px solid #00f0ff40; max-height: none; }
+    .galaxy-panel { border-left: 0; border-top: 1px solid rgb(var(--rgb-neon-cyan) / 0.251); max-height: none; }
     .galaxy-destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .galaxy-planet-label { min-width: 70px; max-width: 110px; padding: .3rem; }
     .galaxy-planet-label strong { font-size: .7rem; }

@@ -109,6 +109,10 @@ npm run dev
 
 `http://localhost:4321/playbook/` を開きます。Codespaces ではポート 4321 の転送 URL を使います。
 
+初期テーマは **Phosphor** です。ヘッダーで **Retro** に切り替えられ、選択はブラウザーに保存されます。
+
+**Phosphor** is the default. Use the header to switch to **Retro**. The browser remembers your choice.
+
 ```bash
 npm run check
 npm run build

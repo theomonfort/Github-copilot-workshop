@@ -1,0 +1,27 @@
+---
+---
+
+<div class="theme-switch" role="group" aria-label="サイトのテーマ / Site theme" hidden>
+  <button type="button" data-theme-choice="phosphor" aria-pressed="true">Phosphor</button>
+  <button type="button" data-theme-choice="retro" aria-pressed="false">Retro</button>
+</div>
+
+<style>
+  .theme-switch:not([hidden]) {
+    display: inline-flex;
+    border: 1px solid rgb(var(--rgb-neon-cyan) / 0.45);
+    background: var(--c-midnight);
+    font: 600 0.75rem 'IBM Plex Mono', monospace;
+  }
+  button {
+    padding: 0.4rem 0.6rem;
+    color: var(--c-phosphor);
+  }
+  button:hover {
+    color: var(--c-neon-cyan);
+  }
+  button[aria-pressed='true'] {
+    background: var(--c-neon-cyan);
+    color: var(--c-shadow-ink);
+  }
+</style>

@@ -267,7 +267,7 @@ test('モバイルは1カラムで、プレゼンURLも通常の詳細に戻る'
   expect(overflow).toBe(false);
 });
 
-test('更新した図表はレトロ配色で描画され、比較タブを切り替えられる', async ({ page }) => {
+test('更新した図表は既定テーマの配色で描画され、比較タブを切り替えられる', async ({ page }) => {
   await page.goto('/playbook/copilot-memory/?present=1');
   await expectSlide(page, 1);
   await expect(page.locator('.hero-quote.akq-slide-active')).toBeVisible();
@@ -276,7 +276,7 @@ test('更新した図表はレトロ配色で描画され、比較タブを切�
   await expectSlide(page, 6);
   const fusion = page.locator('.fusion-slide.akq-slide-active');
   await expect(fusion).toBeVisible();
-  await expect(fusion.locator('.fusion-metric > strong').first()).toHaveCSS('color', 'rgb(0, 240, 255)');
+  await expect(fusion.locator('.fusion-metric > strong').first()).toHaveCSS('color', 'rgb(94, 234, 212)');
   await expect(fusion.locator('.fusion-metric').first()).toHaveCSS('border-radius', '0px');
   await page.goto('/playbook/pull-requests/?present=1&slide=7');
   await expectSlide(page, 7);
