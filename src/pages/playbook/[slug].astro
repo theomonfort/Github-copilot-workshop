@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../../components/layout/Layout.astro';
-import { accentColorValues } from '../../lib/theme';
+import { accentCssValues } from '../../lib/theme';
 import { getPlaybookEntries } from '../../lib/playbook';
 import '../../styles/playbook.css';
 
@@ -19,7 +19,7 @@ const all = await getPlaybookEntries();
 const idx = all.findIndex((e) => e.slug === item.slug);
 const prev = idx > 0 ? all[idx - 1] : null;
 const next = idx < all.length - 1 ? all[idx + 1] : null;
-const accent = accentColorValues[entry.data.color];
+const accent = accentCssValues[entry.data.color];
 const linkGroups: { name: string; items: typeof entry.data.links }[] = [];
 for (const link of entry.data.links) {
   const name = link.group ?? '';
