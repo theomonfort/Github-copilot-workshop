@@ -5,17 +5,21 @@
 ## はじめに
 
 1. このリポジトリを **Use this template → Create a new repository** で自分用にコピー
-2. **Code → Codespaces → Create codespace on main** で開発環境を起動（Astro 用の Node.js 24 LTS が入っています）
+2. **Code → Codespaces → Create codespace on main** で開発環境を起動し、ブラウザー版またはデスクトップ版の VS Code で開く
 3. ワークショップ中に `.github/copilot-instructions.md` と `.github/instructions/frontend.instructions.md` を作成
 4. Copilot Chat に「playbook landing page を作る」よう依頼して、`src/content/playbook/` の Markdown を一覧表示するサイトを作成
+
+スターターの Dev Container には Node.js 24 LTS が入っています。新規作成する Astro サイトには Node.js 22.23.4 以上が必要です。更新前のスターターを使っている場合は、このリポジトリの Dev Container 設定を取り込み、**Codespaces: Rebuild Container** を実行してください。`node -v` で確認できます。
 
 ## 構成
 
 | パス | 内容 |
 |---|---|
-| `.devcontainer/devcontainer.json` | Codespaces / Dev Containers の定義。VS Code で接続すると [Harness Map](https://github.com/theomonfort/harness-map) が自動でインストールされ、パネルが開きます（Canvas 版の表示には対応する GitHub Copilot アプリが必要）。 |
-| `.mcp.json` | 追加 MCP 用の空の Workspace 設定 (`mcpServers`) |
-| `.vscode/settings.json` | Workspace ルートの MCP 設定を有効化 |
+| `.devcontainer/devcontainer.json` | Codespaces / Dev Containers の設定、Copilot ホストと作成時・接続時の処理 |
+| `.devcontainer/Dockerfile` | Node.js 24 LTS のベースイメージと Linux sandbox の依存関係 |
+| `.devcontainer/harness-map.sh` | VS Code 接続時に [Harness Map](https://github.com/theomonfort/harness-map) 拡張機能を自動インストール |
+| `.mcp.json` | 共有する MCP 設定の唯一の保存先（初期状態では `mcpServers` は空） |
+| `.vscode/settings.json` | ルートの MCP 設定を有効化し、VS Code の起動時に Harness Map パネルを開く |
 | `src/content/playbook/ja/` | 最新の日本語 playbook |
 | `src/content/playbook/en/` | 最新の英語 playbook |
 | `src/lib/playbook-categories.ts` | category のラベル、説明、actor、avatar、色、表示順のメタデータ |
@@ -45,13 +49,13 @@ Dev Container はイメージのビルド時に `bubblewrap` (`bwrap`)、`socat`
 
 ## Copilot アプリから Codespace に接続 / Connect from the Copilot app
 
-`.devcontainer/devcontainer.json` に `ghcr.io/github/copilot-host/copilotd:0` を追加済みです。コンテナ起動時にホスト `copilotd` を起動し、Codespace を自動登録します。既存のイメージ、開発ツール、拡張機能、ポート、作成時コマンドは維持しています。Actions 用の `copilot-setup-steps.yml` とは別の設定です。
+`.devcontainer/devcontainer.json` の `ghcr.io/github/copilot-host/copilotd:0` が、コンテナ起動時にホスト `copilotd` を立ち上げ、Codespace を自動登録します。登録された Codespace に対応する GitHub Copilot アプリから接続すると、Harness Map を Canvas で開けます。VS Code に自動表示される Harness Map パネルとは別です。
 
 1. **Copilot ライセンス、カスタム環境へのアクセス、Codespaces の利用権限**が必要です。このテンプレートから新しいリポジトリを作成し、設定を含むブランチで Codespace を作成します。
-2. 既存の派生リポジトリは自動更新されません。設定を取り込み、既存 Codespace の作業を保存してコンテナをリビルドしてください。main と `checkpoint1` / `checkpoint2` / `checkpoint3` の全スナップショットに同じ feature があり、チェックポイントの取り込みで削除されません。
+2. 既存の派生リポジトリは自動更新されません。設定を取り込み、既存 Codespace の作業を保存してコンテナをリビルドしてください。`main` と全チェックポイントに同じホスト feature が入っています。ただし、チェックポイントは固定版の Astro と独自の Dev Container 設定を使うため、スターターの Node.js 24 と Harness Map の自動設定は引き継ぎません。
 3. コンテナ起動と**ホスト登録の完了**を待ちます。JSON を追加しただけでは接続できません。Copilot アプリで Codespace 所有者と同じ GitHub アカウントにサインインし、**Environments** から Codespace を選択します。アプリの認証トークンには `codespace` スコープが必要です。
 
-**English:** Requires a Copilot license, access to custom environments, and Codespaces access. New template repositories inherit the host feature; existing generated repositories do not update automatically. Create a Codespace on the branch containing the committed/pushed configuration, or save your work, update the configuration and rebuild an existing Codespace. All three checkpoint snapshots retain the feature. Wait for startup and host registration, then sign in to the Copilot app as the Codespace owner using a client token with the `codespace` scope. Open **Environments** and select the registered Codespace. Adding JSON alone does not register a running environment.
+**English:** Requires a Copilot license, access to custom environments, and Codespaces access. New template repositories inherit the host feature; existing generated repositories do not update automatically. Create a Codespace on the branch containing the committed/pushed configuration, or save your work, update the configuration and rebuild an existing Codespace. All three checkpoint snapshots retain the host feature but have their own Dev Container settings and pinned Astro version. Wait for startup and host registration, then sign in to the Copilot app as the Codespace owner using a client token with the `codespace` scope. Open **Environments** and select the registered Codespace. Adding JSON alone does not register a running environment.
 
 GitHub CLI を使う場合 / Optional commands (authenticated `gh` required):
 
