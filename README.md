@@ -13,7 +13,7 @@
 
 | パス | 内容 |
 |---|---|
-| `.devcontainer/devcontainer.json` | Codespaces / Dev Containers の定義。作成時に [Harness Map](https://github.com/theomonfort/harness-map) を自動インストールします（Canvas の表示には対応する GitHub Copilot アプリが必要）。 |
+| `.devcontainer/devcontainer.json` | Codespaces / Dev Containers の定義。VS Code で接続すると [Harness Map](https://github.com/theomonfort/harness-map) が自動でインストールされ、パネルが開きます（Canvas 版の表示には対応する GitHub Copilot アプリが必要）。 |
 | `.mcp.json` | 追加 MCP 用の空の Workspace 設定 (`mcpServers`) |
 | `.vscode/settings.json` | Workspace ルートの MCP 設定を有効化 |
 | `src/content/playbook/ja/` | 最新の日本語 playbook |

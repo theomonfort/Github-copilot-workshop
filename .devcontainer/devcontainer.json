@@ -29,5 +29,7 @@
     "4321": { "label": "Astro dev",     "onAutoForward": "openPreview" },
     "4322": { "label": "Astro preview", "onAutoForward": "silent" }
   },
-  "postCreateCommand": "if [ ! -e \"$HOME/.copilot/extensions/harness-map\" ] && [ ! -L \"$HOME/.copilot/extensions/harness-map\" ]; then (mkdir -p \"$HOME/.copilot/extensions\" && git clone https://github.com/theomonfort/harness-map.git \"$HOME/.copilot/extensions/harness-map\") || true; fi; gh extension install github/gh-copilot || true && npm install -g @github/copilot pnpm || true && curl -sL https://raw.githubusercontent.com/github/gh-aw/main/install-gh-aw.sh | bash || true && npm install -g @playwright/test@1.58.2 && playwright install --with-deps chromium"
+  "updateContentCommand": ["bash", ".devcontainer/harness-map.sh", "clone"],
+  "postCreateCommand": "gh extension install github/gh-copilot || true && npm install -g @github/copilot pnpm || true && curl -sL https://raw.githubusercontent.com/github/gh-aw/main/install-gh-aw.sh | bash || true && npm install -g @playwright/test@1.58.2 && playwright install --with-deps chromium",
+  "postAttachCommand": ["bash", ".devcontainer/harness-map.sh", "install"]
 }

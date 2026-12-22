@@ -1,3 +1,4 @@
 {
-  "chat.mcp.workspaceRootConfig.enabled": true
+  "chat.mcp.workspaceRootConfig.enabled": true,
+  "harnessMap.openOnStartup": true
 }
