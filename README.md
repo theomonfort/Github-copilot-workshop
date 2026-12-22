@@ -5,7 +5,7 @@
 ## はじめに
 
 1. このリポジトリを **Use this template → Create a new repository** で自分用にコピー
-2. **Code → Codespaces → Create codespace on main** で開発環境を起動
+2. **Code → Codespaces → Create codespace on main** で開発環境を起動（Astro 用の Node.js 24 LTS が入っています）
 3. ワークショップ中に `.github/copilot-instructions.md` と `.github/instructions/frontend.instructions.md` を作成
 4. Copilot Chat に「playbook landing page を作る」よう依頼して、`src/content/playbook/` の Markdown を一覧表示するサイトを作成
 
